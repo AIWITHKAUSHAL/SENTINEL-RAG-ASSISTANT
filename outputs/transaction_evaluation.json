@@ -1,0 +1,170 @@
+{
+  "executed_at": "2026-11-03T15:03:26.469482+00:00",
+  "mode": "live",
+  "selection": "First 5 transaction IDs per label in validation with a saved feature row",
+  "completed": 10,
+  "successful": 10,
+  "cases": [
+    {
+      "transaction_id": "TX_0000082299",
+      "split": "validation",
+      "fraud_label": 1,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "request_verification",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R04_FAILED_ATTEMPTS",
+        "R05_AMOUNT_SPIKE",
+        "R07_VELOCITY",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 3,
+      "elapsed_ms": 18298
+    },
+    {
+      "transaction_id": "TX_0000082609",
+      "split": "validation",
+      "fraud_label": 1,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "manual_review",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R04_FAILED_ATTEMPTS",
+        "R07_VELOCITY",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 3,
+      "elapsed_ms": 12074
+    },
+    {
+      "transaction_id": "TX_0000083035",
+      "split": "validation",
+      "fraud_label": 1,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "request_verification",
+      "reason_codes": [
+        "R03_ODD_HOUR",
+        "R04_FAILED_ATTEMPTS",
+        "R05_AMOUNT_SPIKE",
+        "R07_VELOCITY",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 3,
+      "elapsed_ms": 15136
+    },
+    {
+      "transaction_id": "TX_0000083044",
+      "split": "validation",
+      "fraud_label": 1,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "request_verification",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R04_FAILED_ATTEMPTS",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 2,
+      "elapsed_ms": 17582
+    },
+    {
+      "transaction_id": "TX_0000083048",
+      "split": "validation",
+      "fraud_label": 1,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "manual_review",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R04_FAILED_ATTEMPTS",
+        "R05_AMOUNT_SPIKE",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 2,
+      "elapsed_ms": 16040
+    },
+    {
+      "transaction_id": "TX_0000082051",
+      "split": "validation",
+      "fraud_label": 0,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "manual_review",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR"
+      ],
+      "citation_count": 2,
+      "elapsed_ms": 16409
+    },
+    {
+      "transaction_id": "TX_0000082052",
+      "split": "validation",
+      "fraud_label": 0,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "request_verification",
+      "reason_codes": [
+        "R01_NEW_DEVICE",
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 3,
+      "elapsed_ms": 17425
+    },
+    {
+      "transaction_id": "TX_0000082053",
+      "split": "validation",
+      "fraud_label": 0,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "manual_review",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 3,
+      "elapsed_ms": 15995
+    },
+    {
+      "transaction_id": "TX_0000082054",
+      "split": "validation",
+      "fraud_label": 0,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "request_verification",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 3,
+      "elapsed_ms": 16385
+    },
+    {
+      "transaction_id": "TX_0000082055",
+      "split": "validation",
+      "fraud_label": 0,
+      "http_status": 200,
+      "reused_saved_success": false,
+      "recommended_action": "manual_review",
+      "reason_codes": [
+        "R02_GEO_MISMATCH",
+        "R03_ODD_HOUR",
+        "R04_FAILED_ATTEMPTS",
+        "R08_HIGH_RISK_MCC"
+      ],
+      "citation_count": 2,
+      "elapsed_ms": 12998
+    }
+  ]
+}

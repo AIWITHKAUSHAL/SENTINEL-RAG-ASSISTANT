@@ -1,0 +1,13 @@
+{
+  "desktop": "1440x1060",
+  "mobile": "390x844",
+  "page_errors": [],
+  "checks": [
+    "saved live response rendered",
+    "validation case switching",
+    "full source inspection",
+    "invalid ID rejected in UI",
+    "no mobile horizontal overflow",
+    "OpenAPI route displayed"
+  ]
+}

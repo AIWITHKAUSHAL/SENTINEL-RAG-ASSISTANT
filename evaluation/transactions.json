@@ -1,0 +1,78 @@
+{
+  "selected_at": "2026-11-03T15:00:47.995612+00:00",
+  "source": "live_supabase",
+  "selection": "First 5 transaction IDs per label in validation with a saved feature row",
+  "purpose": "Retrospective demonstration; labels are evaluation-only, never LLM input",
+  "cases": [
+    {
+      "transaction_id": "TX_0000082299",
+      "split": "validation",
+      "fraud_label": 1,
+      "label_available_at": "2025-12-31 21:14:38.402000+00:00",
+      "transaction_time": "2025-11-01 21:14:38.402000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000082609",
+      "split": "validation",
+      "fraud_label": 1,
+      "label_available_at": "2026-01-01 20:58:07.115000+00:00",
+      "transaction_time": "2025-11-02 20:58:07.115000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000083035",
+      "split": "validation",
+      "fraud_label": 1,
+      "label_available_at": "2026-01-03 20:12:39.182000+00:00",
+      "transaction_time": "2025-11-04 20:12:39.182000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000083044",
+      "split": "validation",
+      "fraud_label": 1,
+      "label_available_at": "2026-01-03 22:39:09.388000+00:00",
+      "transaction_time": "2025-11-04 22:39:09.388000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000083048",
+      "split": "validation",
+      "fraud_label": 1,
+      "label_available_at": "2026-01-03 22:55:24.632000+00:00",
+      "transaction_time": "2025-11-04 22:55:24.632000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000082051",
+      "split": "validation",
+      "fraud_label": 0,
+      "label_available_at": "2025-12-30 18:44:47.012000+00:00",
+      "transaction_time": "2025-10-31 18:44:47.012000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000082052",
+      "split": "validation",
+      "fraud_label": 0,
+      "label_available_at": "2025-12-30 19:30:54.309000+00:00",
+      "transaction_time": "2025-10-31 19:30:54.309000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000082053",
+      "split": "validation",
+      "fraud_label": 0,
+      "label_available_at": "2025-12-30 19:32:06.922000+00:00",
+      "transaction_time": "2025-10-31 19:32:06.922000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000082054",
+      "split": "validation",
+      "fraud_label": 0,
+      "label_available_at": "2025-12-30 19:32:15.310000+00:00",
+      "transaction_time": "2025-10-31 19:32:15.310000+00:00"
+    },
+    {
+      "transaction_id": "TX_0000082055",
+      "split": "validation",
+      "fraud_label": 0,
+      "label_available_at": "2025-12-30 19:32:59.457000+00:00",
+      "transaction_time": "2025-10-31 19:32:59.457000+00:00"
+    }
+  ]
+}

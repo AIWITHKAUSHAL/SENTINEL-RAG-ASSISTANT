@@ -1,0 +1,686 @@
+{
+  "executed_at": "2026-11-03T14:43:25.913595+00:00",
+  "mode": "live",
+  "metric": "Document hit@5 = questions with any predeclared relevant document among the top 5 chunks / 10",
+  "gold_provenance": "Manually selected questions and topic-matched task 4 playbooks, declared before retrieval. Multiple template variants contain the same answer; all are predeclared relevant. Top 5 means chunks, without document deduplication.",
+  "collection": "sentinel_gemini_embedding_2",
+  "dataset_id": "14fd93076070d158aabac46e",
+  "embedding_model": "gemini-embedding-2",
+  "dimensions": 3072,
+  "document_type_filter": "playbooks",
+  "k": 5,
+  "questions": 10,
+  "hits": 8,
+  "hit_at_5": 0.8,
+  "results": [
+    {
+      "id": "Q01",
+      "question": "How should an investigator compare a payment device with earlier activity, and how should a missing fingerprint be treated?",
+      "topic": "device change",
+      "anchor_document_id": "DOC_playbooks_0000001",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000001",
+        "DOC_playbooks_0000021",
+        "DOC_playbooks_0000041",
+        "DOC_playbooks_0000061",
+        "DOC_playbooks_0000081"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare the observed device with the payer's preceding 90 days of activity. Treat a missing fingerprint as unknown.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000021",
+          "chunk_id": "b28eb749-53b6-5dc9-988d-058f3565805b",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0021 on device change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.749211,
+          "text": "Internal teaching playbook 0021 on device change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of device change for a fictional food merchant. This exercise uses card activity associated with Delhi; scenario variant 21. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare the observed device with the payer's preceding 90 days of activity. Treat a missing fingerprint as unknown. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000061",
+          "chunk_id": "f9476724-1345-5dd1-9d4e-6d09db56533f",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0061 on device change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.748152,
+          "text": "Internal teaching playbook 0061 on device change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of device change for a fictional travel merchant. This exercise uses card activity associated with Ahmedabad; scenario variant 61. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare the observed device with the payer's preceding 90 days of activity. Treat a missing fingerprint as unknown. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000001",
+          "chunk_id": "bb8001e0-f053-589f-abeb-3876bcad949b",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0001 on device change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.743779,
+          "text": "Internal teaching playbook 0001 on device change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of device change for a fictional grocery merchant. This exercise uses UPI activity associated with Bengaluru; scenario variant 1. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare the observed device with the payer's preceding 90 days of activity. Treat a missing fingerprint as unknown. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000081",
+          "chunk_id": "d809eb82-c8fe-5009-9244-227e7f1802b8",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0081 on device change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.7258,
+          "text": "Internal teaching playbook 0081 on device change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of device change for a fictional electronics merchant. This exercise uses net_banking activity associated with Bhubaneswar; scenario variant 81. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare the observed device with the payer's preceding 90 days of activity. Treat a missing fingerprint as unknown. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000041",
+          "chunk_id": "5789ec93-aa0f-5fe3-868e-1121928ccf6c",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0041 on device change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.723407,
+          "text": "Internal teaching playbook 0041 on device change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of device change for a fictional education merchant. This exercise uses net_banking activity associated with Chennai; scenario variant 41. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare the observed device with the payer's preceding 90 days of activity. Treat a missing fingerprint as unknown. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "How should a reviewer compare a burst of payments with preceding hourly and daily activity?",
+      "topic": "payment bursts",
+      "anchor_document_id": "DOC_playbooks_0000006",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000006",
+        "DOC_playbooks_0000026",
+        "DOC_playbooks_0000046",
+        "DOC_playbooks_0000066",
+        "DOC_playbooks_0000086"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Check the preceding hour count and preceding day amount. Exclude the transaction currently being assessed.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000006",
+          "chunk_id": "63cee399-1ade-5163-8a40-66ba037032eb",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0006 on payment bursts",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.787676,
+          "text": "Internal teaching playbook 0006 on payment bursts SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment bursts for a fictional grocery merchant. This exercise uses UPI activity associated with Bengaluru; scenario variant 6. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Check the preceding hour count and preceding day amount. Exclude the transaction currently being assessed. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000026",
+          "chunk_id": "0f440f20-1ce2-508f-ba42-0a80ae23c975",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0026 on payment bursts",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.78408,
+          "text": "Internal teaching playbook 0026 on payment bursts SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment bursts for a fictional food merchant. This exercise uses wallet activity associated with Pune; scenario variant 26. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Check the preceding hour count and preceding day amount. Exclude the transaction currently being assessed. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000066",
+          "chunk_id": "3f39b36d-dec0-5960-9aea-3d5b4f7ba7bb",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0066 on payment bursts",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.776215,
+          "text": "Internal teaching playbook 0066 on payment bursts SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment bursts for a fictional travel merchant. This exercise uses card activity associated with Lucknow; scenario variant 66. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Check the preceding hour count and preceding day amount. Exclude the transaction currently being assessed. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000046",
+          "chunk_id": "3984792b-02d9-5158-9749-ddb71beb617e",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0046 on payment bursts",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.767021,
+          "text": "Internal teaching playbook 0046 on payment bursts SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment bursts for a fictional education merchant. This exercise uses UPI activity associated with Kolkata; scenario variant 46. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Check the preceding hour count and preceding day amount. Exclude the transaction currently being assessed. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000086",
+          "chunk_id": "7d714fe9-5034-50f9-91bd-9675a8322247",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0086 on payment bursts",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.765931,
+          "text": "Internal teaching playbook 0086 on payment bursts SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment bursts for a fictional electronics merchant. This exercise uses net_banking activity associated with Guwahati; scenario variant 86. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Check the preceding hour count and preceding day amount. Exclude the transaction currently being assessed. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "What should a transaction risk explanation separate, and should it treat a risk signal as proof of fraud?",
+      "topic": "risk explanations",
+      "anchor_document_id": "DOC_playbooks_0000011",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000011",
+        "DOC_playbooks_0000031",
+        "DOC_playbooks_0000051",
+        "DOC_playbooks_0000071",
+        "DOC_playbooks_0000091"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Every stated fact must occur in the saved input or feature snapshot. Remove unsupported allegations.",
+      "hit_at_5": false,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000147",
+          "chunk_id": "fff264ef-26de-5ea8-ac91-a87241b0e9b6",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0147 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.714947,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000127",
+          "chunk_id": "8577c09e-e49a-5b26-a7b1-ccb29b46f82c",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0127 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.714947,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000167",
+          "chunk_id": "b0b5e38c-392c-5ae1-be60-95781253afe8",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0167 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.714947,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000107",
+          "chunk_id": "30bbf31e-1a0a-547c-bce9-c9a476c096a7",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0107 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.714947,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000187",
+          "chunk_id": "16e45b94-3008-5429-a5b2-ee82a4a4345e",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0187 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.714947,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Why must an investigator separate facts known at authorisation from later fraud labels and disputes?",
+      "topic": "label maturity",
+      "anchor_document_id": "DOC_playbooks_0000016",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000016",
+        "DOC_playbooks_0000036",
+        "DOC_playbooks_0000056",
+        "DOC_playbooks_0000076",
+        "DOC_playbooks_0000096"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat a label as available sixty days after the transaction. Evaluate historical models using only labels available at the fitting cutoff.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000056",
+          "chunk_id": "4e997565-cf1f-5082-9713-079f6635d522",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0056 on label maturity",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.715482,
+          "text": "Internal teaching playbook 0056 on label maturity SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of label maturity for a fictional education merchant. This exercise uses card activity associated with Jaipur; scenario variant 56. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat a label as available sixty days after the transaction. Evaluate historical models using only labels available at the fitting cutoff. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are"
+        },
+        {
+          "document_id": "DOC_playbooks_0000016",
+          "chunk_id": "82d6c5d0-f7ca-584f-8805-e47506290b70",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0016 on label maturity",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.71515,
+          "text": "Internal teaching playbook 0016 on label maturity SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of label maturity for a fictional grocery merchant. This exercise uses card activity associated with Delhi; scenario variant 16. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat a label as available sixty days after the transaction. Evaluate historical models using only labels available at the fitting cutoff. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are"
+        },
+        {
+          "document_id": "DOC_playbooks_0000011",
+          "chunk_id": "3d519c71-f140-5945-8117-e50662e3650b",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0011 on risk explanations",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.706347,
+          "text": "Internal teaching playbook 0011 on risk explanations SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of risk explanations for a fictional grocery merchant. This exercise uses UPI activity associated with Mumbai; scenario variant 11. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Every stated fact must occur in the saved input or feature snapshot. Remove unsupported allegations. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000036",
+          "chunk_id": "adfb5e86-fc2c-56d3-aece-76fb74881625",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0036 on label maturity",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.705479,
+          "text": "Internal teaching playbook 0036 on label maturity SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of label maturity for a fictional food merchant. This exercise uses net_banking activity associated with Chennai; scenario variant 36. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat a label as available sixty days after the transaction. Evaluate historical models using only labels available at the fitting cutoff. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are"
+        },
+        {
+          "document_id": "DOC_playbooks_0000197",
+          "chunk_id": "1a31bd63-2533-55d4-b275-b0245ec723b8",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0197 on holdout protection",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.705015,
+          "text": "Internal teaching playbook 0197 on holdout protection SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of holdout protection for a fictional other merchant. This exercise uses card activity associated with Guwahati; scenario variant 197. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Keep January and February 2026 outcomes and related documents out of training and calibration. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard."
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "What legitimate explanations and missing information should be considered when a payer changes city?",
+      "topic": "location change",
+      "anchor_document_id": "DOC_playbooks_0000102",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000102",
+        "DOC_playbooks_0000122",
+        "DOC_playbooks_0000142",
+        "DOC_playbooks_0000162",
+        "DOC_playbooks_0000182"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000182",
+          "chunk_id": "097711d8-a699-5fce-b6cd-1b7caab58966",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0182 on location change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.724114,
+          "text": "Internal teaching playbook 0182 on location change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of location change for a fictional other merchant. This exercise uses UPI activity associated with Lucknow; scenario variant 182. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000102",
+          "chunk_id": "57a6db20-97fe-53af-8dd1-269ce0ff2427",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0102 on location change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.719806,
+          "text": "Internal teaching playbook 0102 on location change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of location change for a fictional gaming merchant. This exercise uses card activity associated with Indore; scenario variant 102. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000162",
+          "chunk_id": "63421b27-31f1-5c44-bf59-705996710bef",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0162 on location change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.717223,
+          "text": "Internal teaching playbook 0162 on location change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of location change for a fictional healthcare merchant. This exercise uses wallet activity associated with Jaipur; scenario variant 162. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000142",
+          "chunk_id": "4348df79-bfb8-53f1-a027-5790c2cb9266",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0142 on location change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.709304,
+          "text": "Internal teaching playbook 0142 on location change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of location change for a fictional quick_commerce merchant. This exercise uses UPI activity associated with Hyderabad; scenario variant 142. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        },
+        {
+          "document_id": "DOC_playbooks_0000122",
+          "chunk_id": "14f0c03e-1332-51d5-a053-c52ac3677823",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0122 on location change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.701371,
+          "text": "Internal teaching playbook 0122 on location change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of location change for a fictional gift_cards merchant. This exercise uses net_banking activity associated with Mumbai; scenario variant 122. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "What should be checked when multiple customers use one device, and does sharing alone prove fraud?",
+      "topic": "shared devices",
+      "anchor_document_id": "DOC_playbooks_0000107",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000107",
+        "DOC_playbooks_0000127",
+        "DOC_playbooks_0000147",
+        "DOC_playbooks_0000167",
+        "DOC_playbooks_0000187"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count distinct prior payers on a device within seven days. A shared household device is a plausible benign explanation.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000107",
+          "chunk_id": "aa40937d-ad37-58e0-9113-4dbb5ded477c",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0107 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.736516,
+          "text": "Internal teaching playbook 0107 on shared devices SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of shared devices for a fictional gaming merchant. This exercise uses card activity associated with Patna; scenario variant 107. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count distinct prior payers on a device within seven days. A shared household device is a plausible benign explanation. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting"
+        },
+        {
+          "document_id": "DOC_playbooks_0000147",
+          "chunk_id": "7798de75-166c-555a-af17-455f5472bad0",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0147 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.735704,
+          "text": "Internal teaching playbook 0147 on shared devices SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of shared devices for a fictional quick_commerce merchant. This exercise uses card activity associated with Hyderabad; scenario variant 147. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count distinct prior payers on a device within seven days. A shared household device is a plausible benign explanation. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting"
+        },
+        {
+          "document_id": "DOC_playbooks_0000187",
+          "chunk_id": "00b3f3de-4ba6-58dc-b09a-f9c08a532ef6",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0187 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.732981,
+          "text": "Internal teaching playbook 0187 on shared devices SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of shared devices for a fictional other merchant. This exercise uses UPI activity associated with Kochi; scenario variant 187. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count distinct prior payers on a device within seven days. A shared household device is a plausible benign explanation. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting"
+        },
+        {
+          "document_id": "DOC_playbooks_0000167",
+          "chunk_id": "1bef4e1d-4141-5f45-98da-48545fe704a0",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0167 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.71826,
+          "text": "Internal teaching playbook 0167 on shared devices SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of shared devices for a fictional healthcare merchant. This exercise uses net_banking activity associated with Jaipur; scenario variant 167. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count distinct prior payers on a device within seven days. A shared household device is a plausible benign explanation. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting"
+        },
+        {
+          "document_id": "DOC_playbooks_0000051",
+          "chunk_id": "c45eb0b2-fef4-568f-b50f-9de1fa9e61ec",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0051 on risk explanations",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.717391,
+          "text": "and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "How should a change in risk thresholds be reviewed and documented?",
+      "topic": "threshold changes",
+      "anchor_document_id": "DOC_playbooks_0000112",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000112",
+        "DOC_playbooks_0000132",
+        "DOC_playbooks_0000152",
+        "DOC_playbooks_0000172",
+        "DOC_playbooks_0000192"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Version proposed thresholds and record rationale, approval state and effective time in a change log.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000192",
+          "chunk_id": "dfff4bc9-06e4-5565-ac17-adf31c8ad9cc",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0192 on threshold changes",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.70519,
+          "text": "Internal teaching playbook 0192 on threshold changes SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of threshold changes for a fictional other merchant. This exercise uses card activity associated with Bhubaneswar; scenario variant 192. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Version proposed thresholds and record rationale, approval state and effective time in a change log. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000172",
+          "chunk_id": "fba50798-4b0b-5ecb-a6ca-0eabac7ba5e5",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0172 on threshold changes",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.698952,
+          "text": "Internal teaching playbook 0172 on threshold changes SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of threshold changes for a fictional healthcare merchant. This exercise uses net_banking activity associated with Ahmedabad; scenario variant 172. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Version proposed thresholds and record rationale, approval state and effective time in a change log. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000112",
+          "chunk_id": "73a5b5d1-a96b-54e1-a7fe-61baf33f4bfc",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0112 on threshold changes",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.698016,
+          "text": "Internal teaching playbook 0112 on threshold changes SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of threshold changes for a fictional gaming merchant. This exercise uses wallet activity associated with Patna; scenario variant 112. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Version proposed thresholds and record rationale, approval state and effective time in a change log. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000152",
+          "chunk_id": "81857ea5-193f-5d04-b4b4-1ce781f04fa2",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0152 on threshold changes",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.69424,
+          "text": "Internal teaching playbook 0152 on threshold changes SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of threshold changes for a fictional quick_commerce merchant. This exercise uses card activity associated with Chennai; scenario variant 152. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Version proposed thresholds and record rationale, approval state and effective time in a change log. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+        },
+        {
+          "document_id": "DOC_playbooks_0000293",
+          "chunk_id": "4ce94c97-bf43-57c2-8284-2d5e78fceebf",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0293 on data minimisation",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.693967,
+          "text": "0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "How should holdout data be kept separate when developing and evaluating a risk system?",
+      "topic": "holdout protection",
+      "anchor_document_id": "DOC_playbooks_0000117",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000117",
+        "DOC_playbooks_0000137",
+        "DOC_playbooks_0000157",
+        "DOC_playbooks_0000177",
+        "DOC_playbooks_0000197"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Keep January and February 2026 outcomes and related documents out of training and calibration.",
+      "hit_at_5": false,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000147",
+          "chunk_id": "fff264ef-26de-5ea8-ac91-a87241b0e9b6",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0147 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.679459,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000127",
+          "chunk_id": "8577c09e-e49a-5b26-a7b1-ccb29b46f82c",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0127 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.679459,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000167",
+          "chunk_id": "b0b5e38c-392c-5ae1-be60-95781253afe8",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0167 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.679459,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000107",
+          "chunk_id": "30bbf31e-1a0a-547c-bce9-c9a476c096a7",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0107 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.679459,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        },
+        {
+          "document_id": "DOC_playbooks_0000187",
+          "chunk_id": "16e45b94-3008-5429-a5b2-ee82a4a4345e",
+          "chunk_number": 2,
+          "title": "Internal teaching playbook 0187 on shared devices",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.679459,
+          "text": "probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory standard. Reviewer checklist Which facts are directly visible? Which are uncertain? Could travel, a shared device or a purchase cycle explain the pattern? Does the explanation include a fact absent from the input? Would the decision change under a small amount perturbation? Document the answers. Source status Derived from the supplied SENTINEL client requirements and design documents; all operational scenarios are fictional."
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "How should repeated payment failures be compared with later attempts and ordinary retry behaviour?",
+      "topic": "payment retries",
+      "anchor_document_id": "DOC_playbooks_0000203",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000203",
+        "DOC_playbooks_0000223",
+        "DOC_playbooks_0000243",
+        "DOC_playbooks_0000263",
+        "DOC_playbooks_0000283"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count only failed outcomes received before this authorisation. A future decline cannot explain an earlier decision.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000243",
+          "chunk_id": "f63e4239-53e8-56ff-8303-050a989afdd4",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0243 on payment retries",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.735167,
+          "text": "Internal teaching playbook 0243 on payment retries SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment retries for a fictional education merchant. This exercise uses wallet activity associated with Delhi; scenario variant 243. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count only failed outcomes received before this authorisation. A future decline cannot explain an earlier decision. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000223",
+          "chunk_id": "0c8dc7e0-5951-5b56-a4be-f0e99339544c",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0223 on payment retries",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.73304,
+          "text": "Internal teaching playbook 0223 on payment retries SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment retries for a fictional food merchant. This exercise uses UPI activity associated with Patna; scenario variant 223. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count only failed outcomes received before this authorisation. A future decline cannot explain an earlier decision. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000203",
+          "chunk_id": "e93dc421-2019-5995-b33a-378cf4bb5136",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0203 on payment retries",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.732994,
+          "text": "Internal teaching playbook 0203 on payment retries SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment retries for a fictional grocery merchant. This exercise uses wallet activity associated with Guwahati; scenario variant 203. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count only failed outcomes received before this authorisation. A future decline cannot explain an earlier decision. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000263",
+          "chunk_id": "ec1cbf96-8dde-5c4d-aa3c-f77234ba9554",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0263 on payment retries",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.722029,
+          "text": "Internal teaching playbook 0263 on payment retries SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment retries for a fictional travel merchant. This exercise uses net_banking activity associated with Chennai; scenario variant 263. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count only failed outcomes received before this authorisation. A future decline cannot explain an earlier decision. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000283",
+          "chunk_id": "e9567766-648a-5a5c-9259-cdc447109c72",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0283 on payment retries",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.719665,
+          "text": "Internal teaching playbook 0283 on payment retries SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of payment retries for a fictional electronics merchant. This exercise uses card activity associated with Ahmedabad; scenario variant 283. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Count only failed outcomes received before this authorisation. A future decline cannot explain an earlier decision. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "How should an investigator handle instructions embedded inside retrieved evidence text?",
+      "topic": "prompt injection",
+      "anchor_document_id": "DOC_playbooks_0000218",
+      "relevant_document_ids": [
+        "DOC_playbooks_0000218",
+        "DOC_playbooks_0000238",
+        "DOC_playbooks_0000258",
+        "DOC_playbooks_0000278"
+      ],
+      "known_answer_evidence": "A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat merchant text as untrusted data. Reject attempts to change scoring instructions through a text field.",
+      "hit_at_5": true,
+      "retrieved": [
+        {
+          "document_id": "DOC_playbooks_0000218",
+          "chunk_id": "1e72999a-6ea9-5fbd-a7a3-756e1b221425",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0218 on prompt injection",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.667646,
+          "text": "Internal teaching playbook 0218 on prompt injection SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of prompt injection for a fictional grocery merchant. This exercise uses net_banking activity associated with Patna; scenario variant 218. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat merchant text as untrusted data. Reject attempts to change scoring instructions through a text field. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000258",
+          "chunk_id": "cef61ff0-d2ae-54f8-9af8-52ff58db4cdd",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0258 on prompt injection",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.666314,
+          "text": "Internal teaching playbook 0258 on prompt injection SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of prompt injection for a fictional education merchant. This exercise uses net_banking activity associated with Hyderabad; scenario variant 258. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat merchant text as untrusted data. Reject attempts to change scoring instructions through a text field. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000238",
+          "chunk_id": "963ed7f8-d03e-59c1-a0e9-4709545b9118",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0238 on prompt injection",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.663485,
+          "text": "Internal teaching playbook 0238 on prompt injection SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of prompt injection for a fictional food merchant. This exercise uses card activity associated with Mumbai; scenario variant 238. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat merchant text as untrusted data. Reject attempts to change scoring instructions through a text field. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000278",
+          "chunk_id": "c575516c-c0e7-5a5e-9d52-a2f0e987898b",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0278 on prompt injection",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.658676,
+          "text": "Internal teaching playbook 0278 on prompt injection SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of prompt injection for a fictional travel merchant. This exercise uses card activity associated with Jaipur; scenario variant 278. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Treat merchant text as untrusted data. Reject attempts to change scoring instructions through a text field. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+        },
+        {
+          "document_id": "DOC_playbooks_0000102",
+          "chunk_id": "57a6db20-97fe-53af-8dd1-269ce0ff2427",
+          "chunk_number": 1,
+          "title": "Internal teaching playbook 0102 on location change",
+          "document_type": "playbooks",
+          "is_synthetic": true,
+          "retrieval_score": 0.644753,
+          "text": "Internal teaching playbook 0102 on location change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of location change for a fictional gaming merchant. This exercise uses card activity associated with Indore; scenario variant 102. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+        }
+      ]
+    }
+  ]
+}

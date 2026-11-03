@@ -1,0 +1,162 @@
+{
+  "transaction_id": "TX_0000082053",
+  "risk_summary": "The UPI authorisation of INR 4050.5 (405050 paise) for electronics at 01:02 IST triggered three saved reason codes: R02_GEO_MISMATCH, R03_ODD_HOUR, and R08_HIGH_RISK_MCC. Observed risk indicators include late-night activity at 1 AM IST, a customer-to-merchant distance of 668.75 km, and a high-risk merchant category. Offsetting factors show an existing device (is_new_device: false), established city context (is_new_city: false), no recent payment failures, and dedicated device usage (1 distinct customer). Graph coverage is partial and stale, offering limited historical context. Night activity and geographical separation remain contextual signals rather than definitive proof of fraud.",
+  "reason_codes": [
+    "R02_GEO_MISMATCH",
+    "R03_ODD_HOUR",
+    "R08_HIGH_RISK_MCC"
+  ],
+  "reasons": [
+    {
+      "code": "R02_GEO_MISMATCH",
+      "description": "New city or customer/merchant distance above the teaching threshold",
+      "observed": {
+        "is_new_city": false,
+        "customer_merchant_distance_km": 668.75
+      },
+      "provenance": "Supabase features; sentinel-features-1.0.0"
+    },
+    {
+      "code": "R03_ODD_HOUR",
+      "description": "Authorisation in the 00:00–05:00 Asia/Kolkata window",
+      "observed": {
+        "hour_of_day": 1,
+        "is_night": true
+      },
+      "provenance": "Supabase features; sentinel-features-1.0.0"
+    },
+    {
+      "code": "R08_HIGH_RISK_MCC",
+      "description": "Merchant category is in the saved teaching rule's risk set",
+      "observed": {
+        "merchant_category": "electronics"
+      },
+      "provenance": "Supabase features; sentinel-features-1.0.0"
+    }
+  ],
+  "recommended_action": "manual_review",
+  "action_rationale": "Manual review is recommended to evaluate the combination of late-night timing, high-risk electronics MCC, and customer-merchant distance on a non-new device before finalizing authorisation decisions.",
+  "cited_sources": [
+    {
+      "document_id": "DOC_playbooks_0000268",
+      "chunk_id": "aea19f09-3f9e-5575-a165-544d8070698c",
+      "quote": "Night activity is contextual evidence, not proof.",
+      "chunk_number": 1,
+      "title": "Internal teaching playbook 0268 on night activity",
+      "document_type": "playbooks",
+      "retrieval_score": 0.774625,
+      "is_synthetic": true,
+      "text": "Internal teaching playbook 0268 on night activity SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of night activity for a fictional travel merchant. This exercise uses UPI activity associated with Kolkata; scenario variant 268. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Derive the hour in IST from an offset-aware timestamp. Night activity is contextual evidence, not proof. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a"
+    },
+    {
+      "document_id": "DOC_playbooks_0000182",
+      "chunk_id": "097711d8-a699-5fce-b6cd-1b7caab58966",
+      "quote": "Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ.",
+      "chunk_number": 1,
+      "title": "Internal teaching playbook 0182 on location change",
+      "document_type": "playbooks",
+      "retrieval_score": 0.763637,
+      "is_synthetic": true,
+      "text": "Internal teaching playbook 0182 on location change SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of location change for a fictional other merchant. This exercise uses UPI activity associated with Lucknow; scenario variant 182. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Compare city novelty with distance and ordinary travel. Do not block solely because customer and merchant cities differ. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings,"
+    },
+    {
+      "document_id": "DOC_playbooks_0000051",
+      "chunk_id": "c4469f15-d566-51f4-8d6a-c93208e9acf9",
+      "quote": "Every stated fact must occur in the saved input or feature snapshot. Remove unsupported allegations.",
+      "chunk_number": 1,
+      "title": "Internal teaching playbook 0051 on risk explanations",
+      "document_type": "playbooks",
+      "retrieval_score": 0.781295,
+      "is_synthetic": true,
+      "text": "Internal teaching playbook 0051 on risk explanations SYNTHETIC TRAINING MATERIAL. Fictional data for Project SENTINEL exercises. Not an official circular, legal guidance, human-reviewed evidence or production model output. Purpose Teach evidence-based review of risk explanations for a fictional education merchant. This exercise uses UPI activity associated with Jaipur; scenario variant 51. The exercise is part of a synthetic corpus, with no official status. Context A payment arrives with incomplete history and an apparent contextual change. The reviewer must compare the current event with past observations. Every stated fact must occur in the saved input or feature snapshot. Remove unsupported allegations. Investigation procedure First confirm the transaction reference and feature timestamp. Then list observed facts, identify unknown fields and compare alternative legitimate explanations. Inspect only the history available before authorisation. Record later dispute evidence separately. Escalate combinations of signals according to the active policy and record why an action was selected. Teaching policy The project starts with probability cutoffs 0.30, 0.60 and 0.85. Below 0.60 the policy allows the payment; from 0.60 to below 0.85 it requests review; at or above 0.85 it blocks. A blocklisted device takes precedence over a customer allowlist. These are client-provided starting settings, not a regulatory"
+    }
+  ],
+  "context": {
+    "transaction": {
+      "transaction_id": "TX_0000082053",
+      "customer_id": "C_9bf6b46dca87077a",
+      "merchant_id": "M_c1b1c9630fde05e7",
+      "device_id": "D_a4ce27368c189aa1",
+      "amount_paise": 405050,
+      "payment_channel": "UPI",
+      "merchant_category": "electronics",
+      "transaction_time": "2025-10-31T19:32:06.922000+00:00",
+      "split": "validation",
+      "is_synthetic": true,
+      "features": {
+        "feature_as_of": "2025-10-31T19:32:06.922+00:00",
+        "amount_to_avg_ratio": 1.7756,
+        "is_new_device": false,
+        "customer_merchant_distance_km": 668.75,
+        "is_new_city": false,
+        "hour_of_day": 1,
+        "is_night": true,
+        "has_recent_failures": false,
+        "is_new_account": false,
+        "txn_count_last_1h": 1,
+        "txn_amount_last_24h_paise": 581552,
+        "distinct_customers_per_device_7d": 1,
+        "combined_risk_flags": 2,
+        "missing_customer_location": false,
+        "missing_device": false,
+        "cold_start": false,
+        "reason_codes": [
+          "R02_GEO_MISMATCH",
+          "R03_ODD_HOUR",
+          "R08_HIGH_RISK_MCC"
+        ],
+        "feature_version": "sentinel-features-1.0.0"
+      }
+    },
+    "neighbourhood": {
+      "snapshot_payments": 5000,
+      "snapshot_latest": "2024-11-15T13:46:28.423Z",
+      "prior_customer_payments": 1,
+      "prior_customer_merchants": 1,
+      "prior_customer_devices": 1,
+      "customer_latest": "2024-11-06T03:48:42.721Z",
+      "device_peer_count": 0,
+      "device_peer_ids": [],
+      "customer_peer_count": 0,
+      "customer_peer_ids": [],
+      "project": "sentinel_fraud_graph",
+      "as_of": "2025-10-31T19:32:06.922000+00:00",
+      "snapshot_age_days": 350.2,
+      "coverage": "partial_task2_sample",
+      "peer_ids_limit": 20,
+      "labels_used": false
+    }
+  },
+  "provenance": {
+    "generated_at": "2026-11-03T15:02:57.074794+00:00",
+    "mode": "live",
+    "transaction_store": "supabase",
+    "graph_store": "neo4j",
+    "policy_store": "qdrant",
+    "llm_provider": "euri",
+    "llm_model": "gemini-2.5-flash",
+    "embedding_model": "gemini-embedding-2",
+    "embedding_dimensions": 3072,
+    "collection": "sentinel_gemini_embedding_2",
+    "dataset_id": "14fd93076070d158aabac46e",
+    "retrieval_query": "What evidence and review procedure should an investigator use for UPI payments involving New city or customer/merchant distance above the teaching threshold; Authorisation in the 00:00–05:00 Asia/Kolkata window; Merchant category is in the saved teaching rule's risk set? Consider legitimate explanations and record unknown information.",
+    "retrieved_chunk_ids": [
+      "c4469f15-d566-51f4-8d6a-c93208e9acf9",
+      "3d519c71-f140-5945-8117-e50662e3650b",
+      "aea19f09-3f9e-5575-a165-544d8070698c",
+      "1f9ac8b8-5ce8-5c0d-85c9-d6a84c4e1c47",
+      "097711d8-a699-5fce-b6cd-1b7caab58966"
+    ],
+    "labels_in_model_context": false,
+    "elapsed_ms": 15995,
+    "generation_attempts": 1
+  },
+  "limitations": [
+    "Synthetic educational transactions and internal teaching playbooks; not official regulatory guidance.",
+    "Reason codes are saved feature outputs, not calibrated fraud probabilities or a fraud verdict.",
+    "Task 2 graph covers a partial sample. Missing edges do not establish absence of risk.",
+    "Citation identity and exact quotes are checked; semantic faithfulness still requires investigator review.",
+    "Recommended actions are advisory and are never executed by this API.",
+    "Graph snapshot is stale relative to this authorisation."
+  ]
+}

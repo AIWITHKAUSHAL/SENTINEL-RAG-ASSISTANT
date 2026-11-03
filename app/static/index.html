@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SENTINEL · Investigation workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<aside class="rail">
+  <a class="brand" href="/" aria-label="SENTINEL home"><span class="brand-mark">S</span> SENTINEL<span class="brand-dot">•</span></a>
+  <p class="rail-label">INVESTIGATION</p>
+  <div class="rail-link active"><span>▦</span> Transaction review <b>10</b></div>
+  <a class="rail-link" href="/docs"><span>⌘</span> API reference <span>↗</span></a>
+  <a class="rail-link" href="https://github.com/kaushraj1" target="_blank" rel="noreferrer"><span>⌁</span> Project author <span>↗</span></a>
+  <div class="rail-bottom"><span class="status-dot"></span> Educational environment<p>Synthetic data · Advisory actions</p><small>AI SYSTEM DESIGN / LLM + RAG</small></div>
+</aside>
+<main>
+  <header><div class="breadcrumb">Workspace <span>/</span> Investigation <span>/</span> <strong>Transaction review</strong></div><a href="/docs">API docs ↗</a></header>
+  <section class="heading"><div><p class="eyebrow">EVIDENCE BEFORE ACTION</p><h1>Every signal. A source.</h1><p class="subtitle">Explain transaction risk with customer context and cited policy.</p></div><span class="workspace-badge"><span class="status-dot"></span> Investigator workspace</span></section>
+  <section class="metrics" aria-label="Evaluation overview">
+    <div><p>VALIDATION CASES</p><strong id="total">—</strong><span>5 fraud · 5 genuine</span></div>
+    <div><p>RETRIEVAL HIT@5</p><strong id="hit">—</strong><span>10 questions · document relevance</span></div>
+    <div><p>EVIDENCE STORES</p><strong>03</strong><span>Supabase · Neo4j · Qdrant</span></div>
+    <div><p>EMBEDDING MODEL</p><strong class="model-name">Gemini Embedding 2</strong><span>3,072 dimensions · cosine similarity</span></div>
+  </section>
+  <section class="search-panel"><div><label for="transaction">TRANSACTION REFERENCE</label><div class="input-row"><span class="search-icon">⌕</span><input id="transaction" value="TX_0000082609" pattern="TX_[0-9]{10}" aria-label="Transaction ID"><button id="explain">Explain live <span>↗</span></button></div></div><div class="sample-control"><label for="sample">SAVED VALIDATION RESPONSE</label><select id="sample" aria-label="Saved validation case"><option value="">Select a case</option></select></div></section>
+  <div class="case-line"><div><span class="status-dot"></span><strong id="case-id">Loading saved response…</strong><span class="case-kind" id="case-kind"></span></div><span id="response-mode">Saved evaluation</span></div>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div id="result" hidden>
+    <div class="columns">
+      <section class="panel assessment"><div class="panel-heading"><h2>Risk assessment</h2><span class="small-tag">LLM + EVIDENCE</span></div><p id="summary" class="risk-summary"></p><div class="action"><span class="action-icon">↗</span><div><p>RECOMMENDED ACTION</p><h3 id="action"></h3><p id="rationale"></p></div><span class="advisory">Advisory</span></div><div class="panel-heading reasons-heading"><h2>Signals that fired</h2><span id="reason-count" class="count"></span></div><div id="reasons"></div></section>
+      <section class="panel context"><div class="panel-heading"><h2>Transaction context</h2><span class="small-tag">SUPABASE</span></div><dl id="facts"></dl><div class="panel-heading graph-title"><h2>Customer neighbourhood</h2><span class="small-tag">NEO4J</span></div><div class="graph-metrics"><div><strong id="prior">—</strong><span>Prior payments</span></div><div><strong id="devices">—</strong><span>Prior devices</span></div><div><strong id="peers">—</strong><span>Device peers</span></div></div><div class="coverage"><span>◷</span><div><strong>Partial graph coverage</strong><p id="graph-note"></p></div></div><p class="context-note">Only relationships observed before this authorisation are included. Missing edges do not establish safety.</p></section>
+    </div>
+    <section class="panel sources"><div class="panel-heading"><div><h2>Policy evidence <span id="source-count" class="count"></span></h2><p>Document and chunk references checked against retrieved evidence.</p></div><span class="small-tag">QDRANT · TOP 5</span></div><div id="sources"></div></section>
+    <section class="limits"><strong>Investigator review required</strong><p id="limitations"></p></section>
+    <footer><span>SENTINEL / Grounded fraud investigation</span><span id="provenance"></span></footer>
+  </div>
+</main>
+</body></html>
