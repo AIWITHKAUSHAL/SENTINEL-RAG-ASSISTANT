@@ -61,6 +61,8 @@ python -m scripts.probe
 
 This read-only diagnostic reports source schemas, split counts, graph coverage, collection configuration and a minimal embedding request. Credentials are not printed.
 
+If `/explain` returns `503` with Neo4j's `Unable to retrieve routing information`, run this diagnostic to check cloud connectivity. For `neo4j+s://` and `bolt+s://` connections, the graph driver loads both the operating system's trusted certificates and the `certifi` CA bundle, retaining certificate and hostname verification. This addresses Python installations with incomplete system CA trust. After updating the app, restart Uvicorn so it creates a new driver. If connectivity still fails, check that the Aura instance is running and its configured hostname, credentials and database name match the instance's connection details.
+
 ## API response and evidence checks
 
 The response contains `transaction_id`, `risk_summary`, `reason_codes`, `reasons` with observed feature values, `recommended_action`, `action_rationale`, `cited_sources`, evidence `context`, `provenance` and `limitations`. Each cited source includes its document ID, Qdrant point/chunk ID, chunk number, title, exact quote, source text and similarity score. See the [complete saved response](outputs/explanations/TX_0000082299.json).

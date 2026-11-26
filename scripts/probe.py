@@ -5,11 +5,11 @@ import traceback
 
 import httpx
 import psycopg
-from neo4j import GraphDatabase
 from psycopg import sql
 from qdrant_client import QdrantClient
 
 from app.config import Settings
+from app.graph import create_graph_driver
 
 
 def main():
@@ -37,11 +37,7 @@ def main():
     except Exception as exc:
         results["sql_error"] = type(exc).__name__
     try:
-        with GraphDatabase.driver(
-            s.neo4j_uri,
-            auth=(s.neo4j_username, s.neo4j_password.get_secret_value()),
-            connection_timeout=15,
-        ) as driver:
+        with create_graph_driver(s) as driver:
             rows, _, _ = driver.execute_query(
                 "MATCH ()-[p:PAID]->() WHERE p.project=$project "
                 "RETURN count(p) AS payments, toString(min(p.time)) AS earliest, "

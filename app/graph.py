@@ -1,8 +1,11 @@
 """Read an as-of neighbourhood from the existing task 2 graph."""
 
+import ssl
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
+import certifi
 from neo4j import GraphDatabase, unit_of_work
 
 from app.models import DependencyFailure
@@ -10,16 +13,33 @@ from app.models import DependencyFailure
 QUERY = (Path(__file__).parent / "cypher/neighbourhood.cypher").read_text()
 
 
+def create_graph_driver(settings):
+    uri = settings.neo4j_uri
+    parts = urlsplit(uri)
+    options = {}
+    if parts.scheme in {"neo4j+s", "bolt+s"}:
+        # Some Python installations lack the public roots needed by Aura.
+        # Extend OS trust with the same CA bundle used by our HTTP clients.
+        context = ssl.create_default_context()
+        context.load_verify_locations(cafile=certifi.where())
+        options["ssl_context"] = context
+        # Neo4j requires an unsuffixed scheme for a custom SSL context.
+        # The context still enforces encryption, CA trust and hostname checks.
+        uri = urlunsplit(parts._replace(scheme=parts.scheme.removesuffix("+s")))
+    return GraphDatabase.driver(
+        uri,
+        auth=(settings.neo4j_username, settings.neo4j_password.get_secret_value()),
+        connection_timeout=15,
+        connection_acquisition_timeout=20,
+        max_transaction_retry_time=5,
+        **options,
+    )
+
+
 class NeighbourhoodStore:
     def __init__(self, settings):
         self.settings = settings
-        self.driver = GraphDatabase.driver(
-            settings.neo4j_uri,
-            auth=(settings.neo4j_username, settings.neo4j_password.get_secret_value()),
-            connection_timeout=15,
-            connection_acquisition_timeout=20,
-            max_transaction_retry_time=5,
-        )
+        self.driver = create_graph_driver(settings)
 
     def get(self, transaction):
         try:
