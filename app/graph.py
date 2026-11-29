@@ -14,6 +14,7 @@ QUERY = (Path(__file__).parent / "cypher/neighbourhood.cypher").read_text()
 
 
 def create_graph_driver(settings):
+    """Create a Neo4j driver, extending CA trust for verified TLS URI schemes."""
     uri = settings.neo4j_uri
     parts = urlsplit(uri)
     options = {}
@@ -38,10 +39,15 @@ def create_graph_driver(settings):
 
 class NeighbourhoodStore:
     def __init__(self, settings):
+        """Store graph settings and initialize the Neo4j driver."""
         self.settings = settings
         self.driver = create_graph_driver(settings)
 
     def get(self, transaction):
+        """Read graph context as of authorisation, including snapshot age and coverage.
+
+        Raise DependencyFailure if the graph cannot provide valid context.
+        """
         try:
             with self.driver.session(
                 database=self.settings.neo4j_database, default_access_mode="READ"
@@ -49,6 +55,7 @@ class NeighbourhoodStore:
 
                 @unit_of_work(timeout=20)
                 def read(tx):
+                    """Run the neighbourhood query in a managed read transaction."""
                     return (
                         tx.run(
                             QUERY,
@@ -85,4 +92,5 @@ class NeighbourhoodStore:
             raise DependencyFailure("neo4j") from None
 
     def close(self):
+        """Release the Neo4j driver's connections."""
         self.driver.close()

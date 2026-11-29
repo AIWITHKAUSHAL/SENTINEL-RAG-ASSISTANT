@@ -33,6 +33,7 @@ Keep the risk_summary under 160 words, and action_rationale under 80 words.
 
 class Gateway:
     def __init__(self, settings, transport=None):
+        """Create an authenticated HTTP client with an optional test transport."""
         self.settings = settings
         self.client = httpx.Client(
             base_url=settings.euri_base_url.rstrip("/") + "/",
@@ -42,6 +43,7 @@ class Gateway:
         )
 
     def post(self, path, body):
+        """Post JSON with bounded retries and translate failures to safe service errors."""
         for attempt in range(3):
             try:
                 response = self.client.post(path, json=body)
@@ -60,6 +62,10 @@ class Gateway:
         raise DependencyFailure("euri")
 
     def embed(self, texts):
+        """Return vectors in input order after validating model, dimensions, and values.
+
+        Raise DependencyFailure for request errors or an invalid embedding contract.
+        """
         result = self.post(
             "embeddings",
             {
@@ -86,6 +92,10 @@ class Gateway:
             raise DependencyFailure("embedding_contract") from None
 
     def explain(self, context):
+        """Request a structured explanation and validate it against the LLM schema.
+
+        Raise GroundingFailure for incomplete or malformed model output.
+        """
         schema = LLMAnswer.model_json_schema()
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT + "\nJSON schema:\n" + json.dumps(schema)},
@@ -110,4 +120,5 @@ class Gateway:
             raise GroundingFailure("Model returned invalid structured output") from None
 
     def close(self):
+        """Release the HTTP client's connections."""
         self.client.close()

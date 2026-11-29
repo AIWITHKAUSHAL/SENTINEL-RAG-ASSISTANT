@@ -15,6 +15,11 @@ from app.store import TransactionStore
 
 
 def validate_answer(answer, reasons, chunks):
+    """Resolve citations against retrieved chunks and preserve saved reason codes.
+
+    Return validated sources, raising GroundingFailure for changed codes,
+    unavailable or duplicate citations, or quotes absent from their chunks.
+    """
     if answer.reason_codes != [r.code for r in reasons]:
         raise GroundingFailure("Model changed the saved reason codes")
     available = {(p["document_id"], p["chunk_id"]): p for p in chunks}
@@ -32,6 +37,7 @@ def validate_answer(answer, reasons, chunks):
 
 
 def retrieval_query(transaction, reasons):
+    """Build a policy search query from the payment channel and observed risk signals."""
     # Use signals rather than opaque transaction/customer IDs as semantic input.
     topics = "; ".join(r.description for r in reasons) or "no saved risk flags"
     return (
@@ -43,6 +49,7 @@ def retrieval_query(transaction, reasons):
 
 class ExplainService:
     def __init__(self, settings):
+        """Initialize evidence stores, the model gateway, and concurrent read workers."""
         self.settings = settings
         self.store = TransactionStore(settings)
         self.gateway = Gateway(settings)
@@ -51,6 +58,11 @@ class ExplainService:
         self.pool = ThreadPoolExecutor(max_workers=4)
 
     def explain(self, transaction_id):
+        """Build an evidence-validated explanation, or return None for a missing record.
+
+        Fetch graph and policy evidence concurrently and retry invalid generation
+        once. Propagate dependency or grounding failures if no valid answer is available.
+        """
         started = time.monotonic()
         transaction = self.store.get(transaction_id)
         if transaction is None:
@@ -152,6 +164,7 @@ class ExplainService:
         )
 
     def close(self):
+        """Finish pending work and release gateway, graph, and retrieval resources."""
         self.pool.shutdown(wait=True, cancel_futures=True)
         self.gateway.close()
         self.graph.close()

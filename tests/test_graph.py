@@ -12,6 +12,7 @@ from app.graph import create_graph_driver
 
 @pytest.mark.parametrize("scheme", ["neo4j+s", "bolt+s"])
 def test_secure_graph_connections_verify_certificates_and_hostnames(scheme):
+    """Verify custom CA trust retains certificate and hostname checks for secure URIs."""
     settings = SimpleNamespace(
         neo4j_uri=f"{scheme}://graph.example:7687?policy=read",
         neo4j_username="neo4j",
@@ -30,6 +31,7 @@ def test_secure_graph_connections_verify_certificates_and_hostnames(scheme):
 
 @pytest.mark.parametrize("scheme", ["neo4j", "bolt", "neo4j+ssc", "bolt+ssc"])
 def test_other_graph_connection_modes_are_preserved(scheme):
+    """Verify other URI schemes pass through without a custom SSL context."""
     settings = SimpleNamespace(
         neo4j_uri=f"{scheme}://localhost:7687",
         neo4j_username="neo4j",

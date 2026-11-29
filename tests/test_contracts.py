@@ -28,6 +28,7 @@ CHUNK = {
 
 
 def answer(**changes):
+    """Build a valid model answer with optional field overrides for contract tests."""
     return LLMAnswer(
         **(
             {
@@ -49,6 +50,7 @@ def answer(**changes):
 
 
 def test_valid_citation_is_resolved_from_retrieved_evidence():
+    """Verify accepted citations inherit their text and metadata from retrieved evidence."""
     sources = validate_answer(answer(), [], [CHUNK])
     assert sources[0].text == CHUNK["text"]
     assert sources[0].is_synthetic
@@ -63,6 +65,7 @@ def test_valid_citation_is_resolved_from_retrieved_evidence():
     ],
 )
 def test_unretrieved_or_fabricated_citations_are_rejected(change):
+    """Verify unavailable source identities and fabricated quotes fail grounding checks."""
     candidate = answer()
     candidate.cited_sources[0] = candidate.cited_sources[0].model_copy(update=change)
     with pytest.raises(GroundingFailure):
@@ -70,11 +73,13 @@ def test_unretrieved_or_fabricated_citations_are_rejected(change):
 
 
 def test_model_cannot_add_reason_codes():
+    """Verify model output cannot introduce a reason code absent from saved features."""
     with pytest.raises(GroundingFailure):
         validate_answer(answer(reason_codes=["R01_NEW_DEVICE"]), [], [CHUNK])
 
 
 def test_duplicate_citations_are_rejected():
+    """Verify an answer cannot cite the same retrieved chunk twice."""
     candidate = answer()
     candidate.cited_sources.append(candidate.cited_sources[0])
     with pytest.raises(GroundingFailure):
@@ -83,10 +88,12 @@ def test_duplicate_citations_are_rejected():
 
 class FakeService:
     def __init__(self, result=None, error=None):
+        """Configure a stub result or exception and initialize its call tracker."""
         self.result, self.error = result, error
         self.called = False
 
     def explain(self, tid):
+        """Record access and return the configured result or raise the configured error."""
         self.called = True
         if self.error:
             raise self.error
@@ -94,6 +101,7 @@ class FakeService:
 
 
 def client(service, token=""):
+    """Create an API test client with an injected service and optional bearer token."""
     return TestClient(create_app(service, SimpleNamespace(api_token=SecretStr(token))))
 
 
@@ -101,6 +109,7 @@ def client(service, token=""):
     "body", [{}, {"transaction_id": "bad"}, {"transaction_id": "TX_0000082299", "fraud_label": 1}]
 )
 def test_request_validation_precedes_dependency_access(body):
+    """Verify malformed request bodies are rejected before calling the service."""
     fake = FakeService()
     with client(fake) as c:
         assert c.post("/explain", json=body).status_code == 422
@@ -108,6 +117,7 @@ def test_request_validation_precedes_dependency_access(body):
 
 
 def test_missing_transaction_is_404():
+    """Verify an absent transaction produces HTTP 404."""
     with client(FakeService()) as c:
         assert c.post("/explain", json={"transaction_id": "TX_9999999999"}).status_code == 404
 
@@ -117,6 +127,7 @@ def test_missing_transaction_is_404():
     [(DependencyFailure("neo4j"), 503), (GroundingFailure("sensitive internal detail"), 502)],
 )
 def test_failure_is_explicit_without_internal_details(error, status):
+    """Verify service failures return the expected status without internal error text."""
     with client(FakeService(error=error)) as c:
         response = c.post("/explain", json={"transaction_id": "TX_0000082299"})
     assert response.status_code == status
@@ -124,6 +135,7 @@ def test_failure_is_explicit_without_internal_details(error, status):
 
 
 def test_authentication_precedes_database_access():
+    """Verify a configured bearer token is required before the service is called."""
     fake = FakeService()
     with client(fake, "test-token") as c:
         assert c.post("/explain", json={"transaction_id": "TX_0000082299"}).status_code == 401
@@ -139,12 +151,14 @@ def test_authentication_precedes_database_access():
 
 
 def test_liveness_does_not_claim_database_readiness():
+    """Verify the liveness response explicitly excludes dependency readiness checks."""
     with client(FakeService()) as c:
         response = c.get("/health")
         assert response.json()["dependencies_checked"] is False
 
 
 def gateway_with_response(body, status=200):
+    """Create a gateway whose mock transport returns a fixed JSON body and HTTP status."""
     settings = SimpleNamespace(
         euri_base_url="https://unit.test/v1",
         euri_api_key=SecretStr("secret-unit-key"),
@@ -167,6 +181,7 @@ def gateway_with_response(body, status=200):
     ],
 )
 def test_embedding_space_mismatches_are_rejected(body):
+    """Verify invalid embedding models, dimensions, vectors, and indices are rejected."""
     g = gateway_with_response(body)
     try:
         with pytest.raises(DependencyFailure):
@@ -176,6 +191,7 @@ def test_embedding_space_mismatches_are_rejected(body):
 
 
 def test_gateway_errors_never_echo_response_or_credentials():
+    """Verify gateway exceptions omit credentials found in upstream error responses."""
     g = gateway_with_response({"error": "secret-unit-key"}, 401)
     try:
         with pytest.raises(DependencyFailure) as exc:
@@ -186,6 +202,7 @@ def test_gateway_errors_never_echo_response_or_credentials():
 
 
 def test_truncated_llm_json_is_rejected():
+    """Verify an incomplete generation fails even when its JSON matches the schema."""
     g = gateway_with_response(
         {
             "choices": [
@@ -201,6 +218,7 @@ def test_truncated_llm_json_is_rejected():
 
 
 def test_labels_and_opaque_customer_device_ids_never_reach_model():
+    """Verify model context excludes labels and private IDs while retaining limitations."""
     transaction = {
         "transaction_id": "TX_0000082299",
         "customer_id": "private-customer",
@@ -222,6 +240,7 @@ def test_labels_and_opaque_customer_device_ids_never_reach_model():
     captured = {}
 
     def generate(context):
+        """Capture a detached copy of model context and return a valid test answer."""
         captured.update(deepcopy(context))
         return answer()
 

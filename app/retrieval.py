@@ -10,6 +10,7 @@ from app.models import DependencyFailure
 
 class PolicyRetriever:
     def __init__(self, settings, gateway):
+        """Configure the Qdrant client and gateway used to embed search queries."""
         self.settings = settings
         self.gateway = gateway
         self.client = QdrantClient(
@@ -20,6 +21,10 @@ class PolicyRetriever:
         )
 
     def search(self, query, limit=5):
+        """Return matching policy chunks after validating vector space and provenance.
+
+        Raise DependencyFailure if retrieval fails or evidence integrity is invalid.
+        """
         # Task 4 embedded raw document text without instruction prefixes.
         # Keep that exact embedding recipe for queries into this existing collection.
         vector = self.gateway.embed([query])[0]
@@ -82,4 +87,5 @@ class PolicyRetriever:
             raise DependencyFailure("qdrant") from None
 
     def close(self):
+        """Release the Qdrant client's connections."""
         self.client.close()

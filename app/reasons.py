@@ -35,6 +35,10 @@ DEFINITIONS = {
 
 
 def explain_reasons(transaction):
+    """Map saved reason codes to descriptions, observed features, and provenance.
+
+    Preserve code order and raise DependencyFailure for an invalid feature contract.
+    """
     features = transaction["features"]
     try:
         codes = TypeAdapter(list[ReasonCode]).validate_python(features["reason_codes"])

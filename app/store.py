@@ -32,14 +32,17 @@ FEATURE_FIELDS = (
 
 
 def iso(value):
+    """Convert datetime values to ISO 8601 strings, leaving other values unchanged."""
     return value.isoformat() if isinstance(value, datetime) else value
 
 
 class TransactionStore:
     def __init__(self, settings):
+        """Store connection settings for subsequent database reads."""
         self.settings = settings
 
     def connect(self):
+        """Open a TLS database connection with read-only mode and a statement timeout."""
         conn = psycopg.connect(
             self.settings.database_url.get_secret_value(),
             sslmode="require",
@@ -51,6 +54,11 @@ class TransactionStore:
         return conn
 
     def get(self, transaction_id):
+        """Return a transaction with matching saved features, or None if absent.
+
+        Exclude labels and outcomes, validate feature timing, and normalize values.
+        Raise DependencyFailure for database errors or invalid feature records.
+        """
         s = sql.Identifier(self.settings.source_schema)
         # Labels, outcomes, decisions and ground_truth are deliberately absent.
         query = sql.SQL("""

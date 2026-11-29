@@ -13,6 +13,7 @@ from app.graph import create_graph_driver
 
 
 def main():
+    """Print read-only dependency diagnostics with configured credentials redacted."""
     s = Settings()
     results = {}
     try:

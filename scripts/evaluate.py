@@ -19,11 +19,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def save(path, value):
+    """Write indented UTF-8 JSON, creating parent directories as needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, indent=2, ensure_ascii=False, default=str) + "\n")
 
 
 def explain_cases(settings, retry_failed=False):
+    """Save API results for ten balanced validation cases and report overall success.
+
+    Reuse saved successful explanations when retry_failed is enabled.
+    """
     cases = TransactionStore(settings).validation_cases()
     assert Counter(int(c["fraud_label"]) for c in cases) == {1: 5, 0: 5}
     manifest = {
@@ -81,6 +86,7 @@ def explain_cases(settings, retry_failed=False):
 
 
 def retrieval(settings):
+    """Save the live retrieval benchmark and return whether every query ran successfully."""
     benchmark = json.loads((ROOT / "evaluation/questions.json").read_text())
     questions = benchmark["questions"]
     assert len(questions) == 10
@@ -124,6 +130,7 @@ def retrieval(settings):
 
 
 def main():
+    """Run the requested evaluation parts and exit nonzero if any part fails."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "part", choices=["transactions", "retrieval", "all"], default="all", nargs="?"

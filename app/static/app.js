@@ -1,12 +1,17 @@
+/** Return the page element with the given ID. */
 const $ = (id) => document.getElementById(id);
 let cases = [];
 let current = null;
+/** Escape HTML-sensitive characters, displaying missing values as Unknown. */
 const esc = (value) => String(value ?? 'Unknown').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/** Convert an underscore-separated value into a readable title. */
 const title = (s) => s.replaceAll('_',' ').replace(/\b\w/g, c => c.toUpperCase());
+/** Build authorization headers from the bearer token saved for this session. */
 const headers = () => {
   const token = sessionStorage.getItem('sentinel-token');
   return token ? {Authorization: `Bearer ${token}`} : {};
 };
+/** Fetch JSON, retry once with an entered token after HTTP 401, and surface API errors. */
 async function request(path, options={}) {
   let r = await fetch(path, {...options, headers:{...headers(),...options.headers}});
   if (r.status === 401) {
@@ -17,6 +22,7 @@ async function request(path, options={}) {
   if (!r.ok) throw new Error(typeof body.detail === 'string' ? `${body.detail}${body.service ? ` (${body.service})` : ''}` : 'Check the transaction reference and retry.');
   return body;
 }
+/** Display an explanation, evidence, and provenance with its live or saved status. */
 function render(data, live=false) {
   if (!data.risk_summary) throw new Error('This saved run did not produce an explanation. Use Explain live to retry.');
   current=data;
@@ -46,12 +52,16 @@ function render(data, live=false) {
   $('limitations').textContent=data.limitations.join(' ');
   $('provenance').textContent=`${data.provenance.llm_model} via EURI · ${(data.provenance.elapsed_ms/1000).toFixed(1)}s · labels excluded from LLM`;
 }
+/** Fetch and render a saved explanation, displaying any failure in the error panel. */
 async function loadCase(id) {
   $('error').hidden=true;
   try {render(await request(`/examples/${encodeURIComponent(id)}`));} catch(e) {showError(e);}
 }
+/** Show an error message in the investigation interface. */
 function showError(error) {$('error').hidden=false; $('error').textContent=error.message;}
+/** Load the saved explanation selected in the case picker. */
 $('sample').addEventListener('change',e => {if(e.target.value) loadCase(e.target.value);});
+/** Validate the transaction ID, request a live explanation, and restore button state. */
 $('explain').addEventListener('click',async () => {
   const id=$('transaction').value.trim();
   if(!/^TX_\d{10}$/.test(id)) return showError(new Error('Use a transaction reference such as TX_0000082609.'));
@@ -63,6 +73,7 @@ $('explain').addEventListener('click',async () => {
   catch(e) {showError(e); $('response-mode').textContent=current ? 'Previous response retained · live request failed' : 'Live request failed';}
   finally {$('explain').disabled=false; $('explain').innerHTML='Explain live <span>↗</span>';}
 });
+/** Populate saved cases, load a successful example, and display retrieval performance. */
 async function init() {
   try {
     const report=await request('/examples');

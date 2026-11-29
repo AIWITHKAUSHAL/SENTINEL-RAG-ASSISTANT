@@ -71,6 +71,7 @@ class DependencyFailure(Exception):
     """Only a safe service name escapes dependency boundaries."""
 
     def __init__(self, service: str):
+        """Record the safe service name and construct its public failure message."""
         self.service = service
         super().__init__(f"{service} unavailable")
 
